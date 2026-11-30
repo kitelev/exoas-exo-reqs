@@ -2,7 +2,7 @@
 exo__Asset_uid: ace6df4f-b2c7-4dcb-afb6-bda8b20e7da0
 exo__Asset_isDefinedBy: "[[a64ca05b-ed45-4fbc-a8a9-54f9cfcf895c]]"
 exo__Asset_createdAt: 2026-06-21T01:30:00+05:00
-exo__Asset_updatedAt: 2026-09-22T02:25:46
+exo__Asset_updatedAt: 2026-12-01T00:49:49
 exo__Asset_createdBy: "[[de20a3f1-7483-4714-ab28-b45f5cf02c76|ExoAssistant]]"
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253|req__Requirement]]"
@@ -50,7 +50,7 @@ And each field's renderer is derived from the property range (date / number / bo
 Scenario: an object range in SYMBOLIC IRI form yields a picker-keyed assetRef field (2026-09-17, ticket dc04eded, PR #4254)
   Given a required property whose exo:Property_range object is the symbolic ontology IRI <ns>#<Local>
     (the form the converter emits for every class with a prefix__LocalName label — ALL 22 required
-    object ranges on vault-exodev on 2026-09-17, 0 path-form; vault-my 13/0, vault-tbank 17/0)
+    object ranges on vault-exodev on 2026-09-17, 0 path-form; vault-my 13/0, vault-ecorp 17/0)
   When the create-instance form's required-property fields are resolved
   Then the field is assetRef with targetClassUid = the class LABEL <ns>__<Local>
     (via the shared core inverse iriToObsidianName → Namespace.fromTermIRI — every registered AND ad-hoc namespace)
@@ -60,14 +60,14 @@ Scenario: an object range in SYMBOLIC IRI form yields a picker-keyed assetRef fi
 
 Scenario: a CURIE-literal datatype range `xsd:<local>` renders the same field as the full XSD IRI (2026-09-18, ticket 5380e7fd, PR #4262)
   Given a required property whose exo:Property_range is the CURIE literal "xsd:dateTime" (or "xsd:integer" / "xsd:boolean" / "xsd:string")
-    (the form every datatype range on the live vaults carries — vault-exodev 134, vault-my 48, vault-tbank 44 on 2026-09-18; the full http://www.w3.org/2001/XMLSchema# literal has 0 live carriers)
+    (the form every datatype range on the live vaults carries — vault-exodev 134, vault-my 48, vault-ecorp 44 on 2026-09-18; the full http://www.w3.org/2001/XMLSchema# literal has 0 live carriers)
   When the create-instance form's required-property fields are resolved
   Then the field is date (/ number / boolean / text) exactly as for the full XSD IRI, and never an assetRef
     And a range with a foreign CURIE prefix (ex:date), a bare "xsd:" or an unknown xsd local (xsd:gYear) still renders as text
 
 Scenario: a SYMBOLIC class reference on the DOMAIN and on the superClass PARENT resolves (2026-09-22, ticket b4b76541, PR #4320)
   Given a required property whose exo:Property_domain object is the symbolic ontology IRI <ns>#<Local>
-    (the form 95 of 95 live required definitions carry — vault-exodev 44, vault-my 24, vault-tbank 27
+    (the form 95 of 95 live required definitions carry — vault-exodev 44, vault-my 24, vault-ecorp 27
     on 2026-09-22; path-form 0), and a class whose exo:Class_superClass PARENT is symbolic too
     (400 of 408 live parents on vault-exodev; the CHILD side is path-form 408 of 408)
   When the create-instance form's required-property fields are resolved
@@ -118,7 +118,7 @@ live vaults emit `exo__Property_domain` and the PARENT of `exo__Class_superClass
 95 required definitions across the three vaults, 400 of 408 superClass parents on vault-exodev. The
 domain check therefore short-circuited for every live definition: measured through the production
 loader (`loadVaultTriples`), **0 of 23 / 0 of 17 / 0 of 20** classes that declare a required property
-produced a single form field (vault-exodev / my / tbank), so this requirement was unmet for 100 % of
+produced a single form field (vault-exodev / my / ecorp), so this requirement was unmet for 100 % of
 live classes. ⛔ The 2026-09-17 fix for the RANGE position sits BELOW that `continue`, so its effect was
 unreachable on live data — §A66, the axes judged the intermediate record rather than the end effect.
 After the fix: **23 of 23 / 17 of 17 / 20 of 20**.

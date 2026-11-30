@@ -1,7 +1,7 @@
 ---
 exo__Asset_uid: 0bb06beb-9d7f-448a-bfa3-fd3ab1c3476b
 exo__Asset_createdAt: 2026-08-02T22:41:46
-exo__Asset_updatedAt: 2026-08-16T19:16:22
+exo__Asset_updatedAt: 2026-12-01T00:49:49
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
   - "[[62464150-2e47-486d-b808-631c9bba10ad]]"
@@ -47,10 +47,10 @@ prototype, `exo__Asset_prototype` is the correct property and preserving it prot
 the prototype chain if the Universal InheritanceRules are absent.
 
 **Measured blast radius** (2026-08-02, live vaults): **112 assets** already carry an
-`exo__Asset_prototype` pointing at a non-prototype (my 86 / tbank 17 / exodev 9) —
+`exo__Asset_prototype` pointing at a non-prototype (my 86 / ecorp 17 / exodev 9) —
 the parasitic class this requirement ends. The legitimate case is far larger and
 untouched: 282 in vault-my alone point at real `ems__TaskPrototype` assets
-(«Покурить ploom», «Lunch», «Процессинг»), and those keep working.
+(«Прогулка», «Lunch», «Процессинг»), and those keep working.
 
 ## Statement (Gherkin)
 

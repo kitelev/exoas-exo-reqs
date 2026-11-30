@@ -1,7 +1,7 @@
 ---
 exo__Asset_uid: de7131ae-f9e5-4498-bf06-41ccbaadc7de
 exo__Asset_createdAt: 2026-09-16T13:12:51
-exo__Asset_updatedAt: 2026-09-16T13:49:54
+exo__Asset_updatedAt: 2026-12-01T00:49:49
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
 exo__Asset_createdBy: "[[de20a3f1-7483-4714-ab28-b45f5cf02c76]]"
@@ -29,7 +29,7 @@ When I edit an asset's properties through the plugin's own property surfaces —
 - Why a NEW sibling requirement (not an extension of an Active one): `960d7a3f` Scenario C names its writers exhaustively (`ArchiveAssetService.archiveAsset`, the CLI `archive` executor, batch `archive`, grounding `property_set`) — the cell-edit writer and the Property Editor are not among them; `869561bf` §Scope EXPLICITLY excludes `ObsidianVaultAdapter.updateFrontmatter` («tracked on ems__Bug 43e41c8f, not closed here»). Binding new tests to either would test a clause those specs do not make.
 - Mechanism measured on `origin/main` `b2a9391f` (2026-09-16): `ObsidianVaultAdapter.updateFrontmatter` applies only `FrontmatterService.normalizeIRI` to each key inside `processFrontMatter`; `LayoutService.handleCellEdit` returns `{...current, [propertyName]: value}`, i.e. RE-EMITS every existing key, so a legacy `archived: true` carrier edited through an `exo__Asset_archived` column ends up with BOTH spellings on disk. `PropertyEditorForm` seeds `formData = {...frontmatter}` and `BooleanField` reads `formData["exo__Asset_archived"]`, so a legacy carrier renders the Archived checkbox unchecked while `isAssetArchived` says true. The modal's Save already writes every key through `FrontmatterService.updateProperty` (the chokepoint) — the read side is the defect.
 - Read-side priority when two spellings coexist is already fixed by `NoteToRDFConverter` (canonical wins, guard M1) and `MetadataHelpers.ARCHIVED_FLAG_KEYS` (`exo__Asset_archived` → `exo__Asset_isArchived` → `archived`); this requirement makes the plugin WRITERS agree with that priority.
-- Exposure at authoring time: 0 `exo__Layout*` triples in the three canonical vaults (vault-exodev / vault-my / vault-tbank; canary `ems__Task` 2327 / 562), and the ~1270 legacy `archived:` carriers were migrated in S7 Phase B. The class of defect stays (any layout column bound to `archived` / `exo__Asset_archived` / `exo__Asset_aliases`; any carrier produced by an external tool or the Obsidian Properties panel).
+- Exposure at authoring time: 0 `exo__Layout*` triples in the three canonical vaults (vault-exodev / vault-my / vault-ecorp; canary `ems__Task` 2327 / 562), and the ~1270 legacy `archived:` carriers were migrated in S7 Phase B. The class of defect stays (any layout column bound to `archived` / `exo__Asset_archived` / `exo__Asset_aliases`; any carrier produced by an external tool or the Obsidian Properties panel).
 
 ## Scenarios
 
