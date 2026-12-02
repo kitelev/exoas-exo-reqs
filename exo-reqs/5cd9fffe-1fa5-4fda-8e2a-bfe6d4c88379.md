@@ -1,7 +1,7 @@
 ---
 exo__Asset_uid: 5cd9fffe-1fa5-4fda-8e2a-bfe6d4c88379
 exo__Asset_createdAt: 2026-08-15T19:24:16
-exo__Asset_updatedAt: 2026-08-16T19:16:22
+exo__Asset_updatedAt: 2026-12-03T00:27:24
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
   - "[[62464150-2e47-486d-b808-631c9bba10ad]]"
@@ -56,34 +56,36 @@ Req `f17f7c57` отгрузил оракул `resolve-display-name` и **явн�
 
 # Scenarios
 
-## Scenario 1: CLI применяет спеку с host-функцией
-Given vault со спекой `exo__DisplayNameSpec`, объявляющей `_matchHostFunction: isEffortBlocked`, и эффортом, чей блокер активен
-When я выполняю `exocortex resolve-display-name <путь> --vault <V> --json`
-Then имя составлено **с** вкладом этой спеки
-  And `source` = `spec`
+```gherkin
+  Scenario: 1 — CLI применяет спеку с host-функцией
+    Given vault со спекой `exo__DisplayNameSpec`, объявляющей `_matchHostFunction: isEffortBlocked`, и эффортом, чей блокер активен
+    When я выполняю `exocortex resolve-display-name <путь> --vault <V> --json`
+    Then имя составлено **с** вкладом этой спеки
+    And `source` = `spec`
 
-## Scenario 2: обе поверхности через ОДИН код
-Given host-функции живут в `packages/core` и вызываются через `VaultMetadataPort`
-When плагин и CLI резолвят имя одного и того же ассета
-Then обе поверхности проходят через **одну и ту же** реализацию предиката
-  And расхождение вывода означает расхождение **адаптеров**, а не двух реализаций
+  Scenario: 2 — обе поверхности через ОДИН код
+    Given host-функции живут в `packages/core` и вызываются через `VaultMetadataPort`
+    When плагин и CLI резолвят имя одного и того же ассета
+    Then обе поверхности проходят через **одну и ту же** реализацию предиката
+    And расхождение вывода означает расхождение **адаптеров**, а не двух реализаций
 
-## Scenario 3: ноль правок у потребителей
-Given `BlockerHelpers` импортируют 4 src-файла плагина и 4 теста, `EpisodePeriodHelpers` — 1 и 1
-When предикаты перенесены в core, а на прежних путях оставлены делегирующие обёртки
-Then ни один импортёр не изменён
-  And сигнатура `(app, metadata)` на стороне плагина сохранена
+  Scenario: 3 — ноль правок у потребителей
+    Given `BlockerHelpers` импортируют 4 src-файла плагина и 4 теста, `EpisodePeriodHelpers` — 1 и 1
+    When предикаты перенесены в core, а на прежних путях оставлены делегирующие обёртки
+    Then ни один импортёр не изменён
+    And сигнатура `(app, metadata)` на стороне плагина сохранена
 
-## Scenario 4: fail-closed сохраняется
-Given спека объявляет `_matchHostFunction` с именем, которого нет в реестре
-When CLI резолвит имя такого ассета
-Then спека **не участвует** (движок fail-closed), команда не падает
-  And имя составляется остальными правилами
+  Scenario: 4 — fail-closed сохраняется
+    Given спека объявляет `_matchHostFunction` с именем, которого нет в реестре
+    When CLI резолвит имя такого ассета
+    Then спека **не участвует** (движок fail-closed), команда не падает
+    And имя составляется остальными правилами
 
-## Scenario 5: `isEpisodeOngoing` не требует vault-доступа
-Given предикат читает только собственный период инстанса и текущую дату
-When он вызван в core
-Then он **не обращается** к `VaultMetadataPort` вовсе
+  Scenario: 5 — `isEpisodeOngoing` не требует vault-доступа
+    Given предикат читает только собственный период инстанса и текущую дату
+    When он вызван в core
+    Then он **не обращается** к `VaultMetadataPort` вовсе
+```
 
 # Non-goals
 

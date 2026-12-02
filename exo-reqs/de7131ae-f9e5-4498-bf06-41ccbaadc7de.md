@@ -1,7 +1,7 @@
 ---
 exo__Asset_uid: de7131ae-f9e5-4498-bf06-41ccbaadc7de
 exo__Asset_createdAt: 2026-09-16T13:12:51
-exo__Asset_updatedAt: 2026-12-01T00:49:49
+exo__Asset_updatedAt: 2026-12-03T00:27:29
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
 exo__Asset_createdBy: "[[de20a3f1-7483-4714-ab28-b45f5cf02c76]]"
@@ -33,68 +33,70 @@ When I edit an asset's properties through the plugin's own property surfaces —
 
 ## Scenarios
 
-### Scenario A — cell edit writes the canonical key and drops the legacy spelling
-Given an asset whose frontmatter carries the legacy bare key `archived: true`
-When a layout-table cell bound to the property `exo__Asset_archived` is edited to `false` (`LayoutService.handleCellEdit` → `ObsidianVaultAdapter.updateFrontmatter`)
-Then the frontmatter carries exactly ONE archive-flag key, `exo__Asset_archived: false`
-And it carries NO bare `archived` key.
+```gherkin
+  Scenario: A — cell edit writes the canonical key and drops the legacy spelling
+    Given an asset whose frontmatter carries the legacy bare key `archived: true`
+    When a layout-table cell bound to the property `exo__Asset_archived` is edited to `false` (`LayoutService.handleCellEdit` → `ObsidianVaultAdapter.updateFrontmatter`)
+    Then the frontmatter carries exactly ONE archive-flag key, `exo__Asset_archived: false`
+    And it carries NO bare `archived` key.
 
-### Scenario B — a column bound to the bare legacy name is upgraded, never downgraded
-Given the same legacy carrier (`archived: true`)
-When a layout-table cell bound to the bare property name `archived` is edited to `false`
-Then the frontmatter carries `exo__Asset_archived: false` and NO bare `archived` key
-(`canonicalYamlKey("archived")` = `"exo__Asset_archived"`, the same upgrade rule as req `960d7a3f` Scenario C).
+  Scenario: B — a column bound to the bare legacy name is upgraded, never downgraded
+    Given the same legacy carrier (`archived: true`)
+    When a layout-table cell bound to the bare property name `archived` is edited to `false`
+    Then the frontmatter carries `exo__Asset_archived: false` and NO bare `archived` key
+      (`canonicalYamlKey("archived")` = `"exo__Asset_archived"`, the same upgrade rule as req `960d7a3f` Scenario C).
 
-### Scenario C — a dual carrier edited through the bare column keeps the EDIT, not the stale canonical value
-Given an asset that already carries BOTH `archived: true` and `exo__Asset_archived: false` (a state reachable only past the chokepoint)
-When a cell bound to `archived` is edited to `true`
-Then the frontmatter carries `exo__Asset_archived: true` only
-(the edited property name is canonicalised BEFORE the update payload is built — `LayoutService.handleCellEdit` — so the edit lands on the canonical key; the adapter's collision rule alone would let the stale canonical value win).
+  Scenario: C — a dual carrier edited through the bare column keeps the EDIT, not the stale canonical value
+    Given an asset that already carries BOTH `archived: true` and `exo__Asset_archived: false` (a state reachable only past the chokepoint)
+    When a cell bound to `archived` is edited to `true`
+    Then the frontmatter carries `exo__Asset_archived: true` only
+      (the edited property name is canonicalised BEFORE the update payload is built — `LayoutService.handleCellEdit` — so the edit lands on the canonical key; the adapter's collision rule alone would let the stale canonical value win).
 
-### Scenario D — the adapter's collision rule is canonical-wins, matching the readers
-Given `ObsidianVaultAdapter.updateFrontmatter` receives an update payload that contains BOTH `archived: true` and `exo__Asset_archived: false` (e.g. re-emitted from a dual carrier while another column was edited)
-When the payload is written
-Then `exo__Asset_archived` is `false` (the canonical spelling wins, the same priority as `NoteToRDFConverter` guard M1 and `MetadataHelpers.ARCHIVED_FLAG_KEYS`)
-And the bare `archived` key is removed.
+  Scenario: D — the adapter's collision rule is canonical-wins, matching the readers
+    Given `ObsidianVaultAdapter.updateFrontmatter` receives an update payload that contains BOTH `archived: true` and `exo__Asset_archived: false` (e.g. re-emitted from a dual carrier while another column was edited)
+    When the payload is written
+    Then `exo__Asset_archived` is `false` (the canonical spelling wins, the same priority as `NoteToRDFConverter` guard M1 and `MetadataHelpers.ARCHIVED_FLAG_KEYS`)
+    And the bare `archived` key is removed.
 
-### Scenario E — editing an UNRELATED column on a legacy carrier migrates the flag as a side effect (accepted, graph-neutral)
-Given a legacy carrier `archived: true` with `exo__Asset_label: "Old"`
-When a cell bound to `exo__Asset_label` is edited to `"New"`
-Then the frontmatter carries `exo__Asset_label: "New"` AND `exo__Asset_archived: true` (value preserved) and NO bare `archived` key
-(the cell-edit writer re-emits every current key; per req `960d7a3f` writers never emit the bare form, and the predicate `exo:Asset_archived` is unchanged — the migration is graph-neutral and idempotent; accepted by ORCH decision `eb07dc18`).
+  Scenario: E — editing an UNRELATED column on a legacy carrier migrates the flag as a side effect (accepted, graph-neutral)
+    Given a legacy carrier `archived: true` with `exo__Asset_label: "Old"`
+    When a cell bound to `exo__Asset_label` is edited to `"New"`
+    Then the frontmatter carries `exo__Asset_label: "New"` AND `exo__Asset_archived: true` (value preserved) and NO bare `archived` key
+      (the cell-edit writer re-emits every current key; per req `960d7a3f` writers never emit the bare form, and the predicate `exo:Asset_archived` is unchanged — the migration is graph-neutral and idempotent; accepted by ORCH decision `eb07dc18`).
 
-### Scenario F — the `exo__Asset_aliases` remainder of req `869561bf` §Scope is closed for the cell-edit writer
-Given an update payload with the prefixed key `exo__Asset_aliases: ["x"]` (the form a layout property editor can produce)
-When it is written through `ObsidianVaultAdapter.updateFrontmatter`
-Then the frontmatter carries `aliases: ["x"]` and NO literal `exo__Asset_aliases` key.
+  Scenario: F — the `exo__Asset_aliases` remainder of req `869561bf` §Scope is closed for the cell-edit writer
+    Given an update payload with the prefixed key `exo__Asset_aliases: ["x"]` (the form a layout property editor can produce)
+    When it is written through `ObsidianVaultAdapter.updateFrontmatter`
+    Then the frontmatter carries `aliases: ["x"]` and NO literal `exo__Asset_aliases` key.
 
-### Scenario G — negative control: keys outside the canonical-key rule pass through unchanged
-Given an update payload with `exo__Asset_isDefinedBy: "[[x]]"` and `ems__Effort_status: "[[y]]"`
-When it is written through `ObsidianVaultAdapter.updateFrontmatter`
-Then both keys are written under their own names (canonicalisation does not rewrite arbitrary keys).
+  Scenario: G — negative control: keys outside the canonical-key rule pass through unchanged
+    Given an update payload with `exo__Asset_isDefinedBy: "[[x]]"` and `ems__Effort_status: "[[y]]"`
+    When it is written through `ObsidianVaultAdapter.updateFrontmatter`
+    Then both keys are written under their own names (canonicalisation does not rewrite arbitrary keys).
 
-### Scenario H — the Property Editor's Archived checkbox reflects the legacy carrier
-Given the Property Editor form is opened on an asset whose frontmatter carries the legacy bare key `archived: true` and NO `exo__Asset_archived` — or an EMPTY one (`exo__Asset_archived:` with no value, i.e. `null`, which every reader skips exactly like an absent key)
-When the form renders the `exo__Asset_archived` boolean field
-Then the "Archived" checkbox is checked (the form seeds `exo__Asset_archived` from `MetadataHelpers.isAssetArchived(frontmatter)`; "present" uses the readers' predicate `raw !== undefined && raw !== null`, not key existence — PR #4241 review LOW-2).
+  Scenario: H — the Property Editor's Archived checkbox reflects the legacy carrier
+    Given the Property Editor form is opened on an asset whose frontmatter carries the legacy bare key `archived: true` and NO `exo__Asset_archived` — or an EMPTY one (`exo__Asset_archived:` with no value, i.e. `null`, which every reader skips exactly like an absent key)
+    When the form renders the `exo__Asset_archived` boolean field
+    Then the "Archived" checkbox is checked (the form seeds `exo__Asset_archived` from `MetadataHelpers.isAssetArchived(frontmatter)`; "present" uses the readers' predicate `raw !== undefined && raw !== null`, not key existence — PR #4241 review LOW-2).
 
-### Scenario I — saving the form writes only the canonical key
-Given the same legacy carrier opened in the Property Editor
-When the form is saved without touching the checkbox
-Then the save payload contains `exo__Asset_archived: true`
-And it contains NO bare `archived` key (the legacy spelling is dropped from the seed; the modal's chokepoint write then removes it from disk).
+  Scenario: I — saving the form writes only the canonical key
+    Given the same legacy carrier opened in the Property Editor
+    When the form is saved without touching the checkbox
+    Then the save payload contains `exo__Asset_archived: true`
+    And it contains NO bare `archived` key (the legacy spelling is dropped from the seed; the modal's chokepoint write then removes it from disk).
 
-### Scenario J — negative control: no archive-flag key is invented
-Given an asset with NO archive-flag key at all (`exo__Asset_archived`, `exo__Asset_isArchived`, `archived` all absent)
-When the form is saved
-Then the save payload contains NO `exo__Asset_archived` key (Save must not stamp `exo__Asset_archived: false` on every asset).
+  Scenario: J — negative control: no archive-flag key is invented
+    Given an asset with NO archive-flag key at all (`exo__Asset_archived`, `exo__Asset_isArchived`, `archived` all absent)
+    When the form is saved
+    Then the save payload contains NO `exo__Asset_archived` key (Save must not stamp `exo__Asset_archived: false` on every asset).
 
-### Scenario K — a dual carrier renders by the readers' priority, and Save never re-emits the legacy key
-Given an asset carrying BOTH `archived: true` and `exo__Asset_archived: false`
-When the Property Editor form renders
-Then the "Archived" checkbox is unchecked (the canonical value is kept — the same priority as `ARCHIVED_FLAG_KEYS`)
-And when the form is saved without touching the checkbox, the save payload carries `exo__Asset_archived: false` and NO `archived` key
-(the legacy/alias keys are dropped from the seed in EVERY case, not only when the canonical key is absent: the modal's Save writes payload keys in FILE order through `FrontmatterService.updateProperty`, and a re-emitted `archived: true` would canonicalise into an `exo__Asset_archived` write that silently overwrites a canonical `false` sitting above it — PR #4241 review MEDIUM).
+  Scenario: K — a dual carrier renders by the readers' priority, and Save never re-emits the legacy key
+    Given an asset carrying BOTH `archived: true` and `exo__Asset_archived: false`
+    When the Property Editor form renders
+    Then the "Archived" checkbox is unchecked (the canonical value is kept — the same priority as `ARCHIVED_FLAG_KEYS`)
+    And when the form is saved without touching the checkbox, the save payload carries `exo__Asset_archived: false` and NO `archived` key
+      (the legacy/alias keys are dropped from the seed in EVERY case, not only when the canonical key is absent: the modal's Save writes payload keys in FILE order through `FrontmatterService.updateProperty`, and a re-emitted `archived: true` would canonicalise into an `exo__Asset_archived` write that silently overwrites a canonical `false` sitting above it — PR #4241 review MEDIUM).
+```
 
 ## Non-goals
 
