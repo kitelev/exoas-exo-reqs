@@ -1,7 +1,7 @@
 ---
 exo__Asset_uid: 8fe9d75d-2faf-4add-b75f-a3accecd6602
 exo__Asset_createdAt: 2026-12-03T23:10:43
-exo__Asset_updatedAt: 2026-12-04T02:11:44
+exo__Asset_updatedAt: 2026-12-04T03:19:32
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
 exo__Asset_createdBy: "[[b06d1ad4-6327-465d-9d6d-379d06f214d4]]"
@@ -9,7 +9,7 @@ exo__Asset_label: "req(exo): cli delete-asset переносит ассет бе
 aliases:
   - "req(exo): cli delete-asset переносит ассет без входящих ссылок в корзину хранилища .trash/ — отказ при ссылках из своего хранилища, без кнопки (исключение из паритета по решению фаундера)"
 exo__Asset_isDefinedBy: "[[a64ca05b-ed45-4fbc-a8a9-54f9cfcf895c]]"
-req__Requirement_status: "[[4bd932c2-2507-4a2d-b3f2-163e096bfa81|req__RequirementStatusApproved]]"
+req__Requirement_status: "[[fccf8fa4-8004-41ee-9102-595a588e9be7|req__RequirementStatusActive]]"
 req__Requirement_priority: "[[2c58b8ec-8a68-463b-a694-dfe6afeb861b]]"
 req__Requirement_bindingClass: "[[f8841786-64c2-42a9-8b45-2d33fd6be87c]]"
 req__Requirement_area: "[[bd76637d-5788-4c30-a3d8-c88dcdd9970f]]"
@@ -18,6 +18,8 @@ req__Requirement_section: "[[702bc34f-ebeb-4665-98c6-c673508afd99]]"
 req__Requirement_shortName: Delete asset
 req__Requirement_covers: exo cli delete-asset — новый корневой глагол `exocortex delete-asset <path> --vault <v> --yes` переносит существующий ассет в корзину хранилища <vault>/.trash/<path> (побайтно, без перезаписи занятого имени — суффикс времени; при сбое удаления исходника запись в корзине откатывается; если исходник за это время исчез сам, запись остаётся единственной копией и называется в ошибке), если ни один не скрытый .md-файл ЭТОГО хранилища на него не ссылается (полный uid в тексте в любом регистре; вики-ссылка по пути, частичному пути, имени файла, метке или алиасу; markdown-ссылка); иначе код 5 и файл на месте, сообщение называет число и до пяти ссылающихся файлов. --dry-run выполняет все проверки и ничего не трогает; без --yes и --dry-run — код 2. Отказывает определениям онтологии (метка prefix__Name), путям в репозиториях только на приём (.exocortex/exosync-pull-only), неассетам, путям вне графа. Обхода --force нет. Удаление доезжает до remote следующим exosync push/sync. Кнопки и гомоиконичной команды нет — исключение из паритета CLI↔плагин по решению фаундера (RFC 118592f5, уточнение 2026-12-03).
 req__Requirement_approvedAt: 2026-12-03T23:35:07+0500
+req__Requirement_implementedBy: "PR #4674 (squash 7a8c39d3, v17.31.0)"
+req__Requirement_activatedAt: 2026-12-04T03:19:14
 ---
 
 ## Job Story
