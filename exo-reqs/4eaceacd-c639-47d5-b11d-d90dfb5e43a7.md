@@ -1,7 +1,7 @@
 ---
 exo__Asset_uid: 4eaceacd-c639-47d5-b11d-d90dfb5e43a7
 exo__Asset_createdAt: 2026-12-03T22:44:54
-exo__Asset_updatedAt: 2026-12-03T23:03:26
+exo__Asset_updatedAt: 2026-12-03T23:38:50
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
 exo__Asset_createdBy: "[[b06d1ad4-6327-465d-9d6d-379d06f214d4]]"
@@ -54,6 +54,11 @@ Feature: The published CLI is self-contained and its bundled packages stay audit
     Then npm ls --all lists exactly one package, the CLI itself
     And the installed CLI prints its version and runs query, create --dry-run and set-property --help
 
+  Scenario: The build fails when the CLI manifest declares a runtime dependency
+    Given packages/cli/package.json
+    When its dependencies, peerDependencies or optionalDependencies are not empty
+    Then the self-containment check exits non-zero and names them
+
   Scenario: The build fails when the bundle loads a module that is not a Node built-in
     Given the CLI bundle dist/index.js has been built
     When a require, __require or import() call in it names a module that is not a Node built-in, or takes a non-literal argument
@@ -73,15 +78,18 @@ Feature: The published CLI is self-contained and its bundled packages stay audit
 
   Scenario: The bundle ships the list of what it bundles
     Given the CLI has been built
-    Then dist/bundled-packages.json lists every bundled package with its version and its lockfile path
+    Then dist/bundled-packages.json lists every package esbuild resolved as a module of the bundle, with its version and its lockfile path
     And a missing or empty esbuild metafile makes the build fail instead of writing an empty list
 
   Scenario: A high advisory on a bundled package fails the release gate
     Given dist/bundled-packages.json and an npm audit report of the root lockfile
     When the report carries a high or critical advisory on a lockfile node listed in dist/bundled-packages.json
+    And the advisory's vulnerable range contains the version of that bundled node
     Then scripts/check-bundled-audit.mjs exits 1 and names the package
-    And an advisory on a package that is not bundled, or below high, does not fail it
-    And a registry failure or an unreadable list exits 2 and is never reported as clean
+    And an advisory on a package that is not bundled, below high, or hitting only another copy of the name does not fail it
+    And an inherited omit=dev does not remove the bundled nodes from the audit
+    And a registry failure exits 2, retried by the CI step, and is never reported as clean
+    And a missing or empty list, an entry that names no node of the root lock, or a missing lock exits 3
 ```
 
 ## Scope
@@ -101,8 +109,23 @@ CLI imports it (`git grep -c minimatch -- 'packages/*/src/**'` prints nothing). 
   `minimatch`, so `packages/cli/node_modules/minimatch` remains in the lockfile (now `dev`);
 - the behaviour that depends on it in the bundle is intact: the CLI's glob users
   (`NodeFsAdapter`, `wikilinkRewriter`) run through `query` and `create --dry-run` on a vault in
-  the installed-tarball smoke of the PR. The esbuild metafile shows no `minimatch` input with
-  bytes in the output, so the bundle does not carry a separate copy of it.
+  the installed-tarball smoke of the PR. glob 14 resolves to `dist/esm/index.min.js`, which
+  already inlines its own minimatch (and brace-expansion, path-scurry, minipass); the esbuild
+  metafile therefore has glob as the only input of that chain, and no `minimatch` node of the
+  lockfile is part of the published CLI.
+
+## Limits stated rather than implied
+
+- **Code a package inlines into its own dist is listed and audited under that package only.**
+  An advisory filed against `minimatch` does not reach the copy glob 14 inlined; it shows up only
+  when glob itself is flagged or bumped.
+- **The install scenario is a measurement, not an axis.** `npm pack` plus a clean install is
+  measured in the PR (1 package against 34); the cause it depends on — an empty runtime
+  dependency map — is guarded by an axis of the self-containment check.
+- **The load scan reads the text of the bundle.** It checks every `require`, `__require` and
+  `import()` call written in `dist/index.js`; aliased or computed loaders that are not written as
+  such a call are outside it (the current bundle has none: `module.require`, `createRequire`,
+  `require.resolve`, `eval(` and `new Function(` occur 0 times).
 
 ## Approval
 
