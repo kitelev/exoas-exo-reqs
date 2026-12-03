@@ -1,7 +1,7 @@
 ---
 exo__Asset_uid: 8fe9d75d-2faf-4add-b75f-a3accecd6602
 exo__Asset_createdAt: 2026-12-03T23:10:43
-exo__Asset_updatedAt: 2026-12-03T23:10:43
+exo__Asset_updatedAt: 2026-12-03T23:35:59
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
 exo__Asset_createdBy: "[[b06d1ad4-6327-465d-9d6d-379d06f214d4]]"
@@ -9,7 +9,7 @@ exo__Asset_label: "req(exo): cli delete-asset переносит ассет бе
 aliases:
   - "req(exo): cli delete-asset переносит ассет без входящих ссылок в корзину хранилища .trash/ — отказ при ссылках из своего хранилища, без кнопки (исключение из паритета по решению фаундера)"
 exo__Asset_isDefinedBy: "[[a64ca05b-ed45-4fbc-a8a9-54f9cfcf895c]]"
-req__Requirement_status: "[[cb2e9a63-081e-46fa-89b9-7ed479516a62|req__RequirementStatusProposed]]"
+req__Requirement_status: "[[4bd932c2-2507-4a2d-b3f2-163e096bfa81|req__RequirementStatusApproved]]"
 req__Requirement_priority: "[[2c58b8ec-8a68-463b-a694-dfe6afeb861b]]"
 req__Requirement_bindingClass: "[[f8841786-64c2-42a9-8b45-2d33fd6be87c]]"
 req__Requirement_area: "[[bd76637d-5788-4c30-a3d8-c88dcdd9970f]]"
@@ -17,6 +17,7 @@ req__Requirement_author: "[[de20a3f1-7483-4714-ab28-b45f5cf02c76]]"
 req__Requirement_section: "[[702bc34f-ebeb-4665-98c6-c673508afd99]]"
 req__Requirement_shortName: Delete asset
 req__Requirement_covers: exo cli delete-asset — новый корневой глагол `exocortex delete-asset <path> --vault <v> --yes` переносит существующий ассет в корзину хранилища <vault>/.trash/<path> (побайтно, без перезаписи занятого имени — суффикс времени), если ни один файл ЭТОГО хранилища на него не ссылается (полный uid в тексте, вики-ссылка по пути, имени файла, метке или алиасу); иначе код 5 и файл на месте, сообщение называет число и до пяти ссылающихся файлов. --dry-run выполняет все проверки и ничего не трогает; без --yes и --dry-run — код 2. Отказывает определениям онтологии (метка prefix__Name), путям в репозиториях только на приём (.exocortex/exosync-pull-only), неассетам, путям вне графа. Обхода --force нет. Кнопки и гомоиконичной команды нет — исключение из паритета CLI↔плагин по решению фаундера (RFC 118592f5, уточнение 2026-12-03).
+req__Requirement_approvedAt: 2026-12-03T23:35:07+0500
 ---
 
 ## Job Story
@@ -107,10 +108,37 @@ Feature: delete-asset — ассет без входящих ссылок ухо
     When я запускаю `delete-asset <путь> --vault V --yes`
     Then код возврата ненулевой, ничего не перемещено
 
+  Scenario: Удаление доезжает до remote и других устройств штатной синхронизацией
+    Given ассет смонтированного ассетспейса удалён командой delete-asset на устройстве A
+    When на A запускается `exosync-parity`
+    Then путь назван как deferred-local-delete (локальное удаление, уедет при следующей синхронизации)
+    When на A запускается `exosync push` или `exosync sync`
+    Then путь удалён из головы remote, а .trash/ на remote не попадает
+    When на устройстве B запускается `exosync pull`
+    Then файла на B больше нет
+    # `exosync pull` на A до push файл НЕ возвращает: прогон только на приём откладывает
+    # локальное удаление, а не отменяет его; следующий push его отправляет.
+
   Scenario: Глагол зарегистрирован в CLI
     When я смотрю `exocortex --help`
     Then среди команд есть delete-asset
 ```
+
+## Как удаление доезжает до remote и других устройств
+
+Замер на стенде синхронизации (настоящие команды `delete-asset`, `exosync-parity`, `exosync push/pull`
+против модели GitHub с семантикой удаления `sha: null`):
+
+- после `delete-asset` команда `exosync-parity` показывает путь как `deferred-local-delete … propagates
+  on the next sync`;
+- `exosync push` (и `exosync sync`) отправляет удаление коммитом: пути нет в голове remote, соседние
+  файлы на месте, `.trash/` не отправляется (лежит вне `assetspaces/`);
+- `exosync pull` на другом устройстве удаляет файл с его диска;
+- `exosync pull` на том же устройстве ДО push файл не возвращает.
+
+Удаление НЕ уходит в трёх случаях, которые движок называет сам: репозиторий только на приём (его
+команда и не трогает — отказ), правка того же файла на remote (конфликт, карантин), удаление
+последнего файла репозитория (GitHub не создаёт пустое дерево).
 
 ## Не входит
 
@@ -121,3 +149,9 @@ Feature: delete-asset — ассет без входящих ссылок ухо
   удаление, его отправляет `exosync sync` / `push`; сама `.trash/` лежит вне `assetspaces/` и не
   синхронизируется.
 
+
+## Approval
+
+Одобрено оркестратором вахты 03–04.12 по мандату фаундера (сессия main-b44c3237, 2026-12-03, гейт G1),
+не фаундером лично — поэтому `req__Requirement_approvedBy` пуст. Условие одобрения — замер доставки
+удаления через `exosync` — выполнено (раздел выше).
