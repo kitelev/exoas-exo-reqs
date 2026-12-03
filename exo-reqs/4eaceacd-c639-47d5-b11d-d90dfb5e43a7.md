@@ -1,7 +1,7 @@
 ---
 exo__Asset_uid: 4eaceacd-c639-47d5-b11d-d90dfb5e43a7
 exo__Asset_createdAt: 2026-12-03T22:44:54
-exo__Asset_updatedAt: 2026-12-03T22:44:54
+exo__Asset_updatedAt: 2026-12-03T23:03:26
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
 exo__Asset_createdBy: "[[b06d1ad4-6327-465d-9d6d-379d06f214d4]]"
@@ -9,7 +9,7 @@ exo__Asset_label: "req(exo): the published CLI declares no runtime dependencies,
 aliases:
   - "req(exo): the published CLI declares no runtime dependencies, its bundle loads only Node built-ins and ships dist/bundled-packages.json, and a high advisory on a bundled package fails the release gate"
 exo__Asset_isDefinedBy: "[[a64ca05b-ed45-4fbc-a8a9-54f9cfcf895c]]"
-req__Requirement_status: "[[cb2e9a63-081e-46fa-89b9-7ed479516a62]]"
+req__Requirement_status: "[[4bd932c2-2507-4a2d-b3f2-163e096bfa81]]"
 req__Requirement_priority: "[[481c3be1-d05c-4b78-8a3c-c61308d40bf1]]"
 req__Requirement_bindingClass: "[[f8841786-64c2-42a9-8b45-2d33fd6be87c]]"
 req__Requirement_area: "[[bd76637d-5788-4c30-a3d8-c88dcdd9970f]]"
@@ -17,8 +17,8 @@ req__Requirement_author: "[[de20a3f1-7483-4714-ab28-b45f5cf02c76]]"
 req__Requirement_section: "[[702bc34f-ebeb-4665-98c6-c673508afd99]]"
 req__Requirement_shortName: Self-contained published CLI
 req__Requirement_covers: "exo cli packaging — packages/cli declares no runtime dependencies (the bundle carries them); scripts/assert-cli-self-contained.mjs, run by the CLI build, fails on a non-built-in require/import in dist/index.js, on a bundle that cannot start from a directory without node_modules, and on a bundled package whose engines.node floor is above the CLI floor; the build writes dist/bundled-packages.json from the esbuild metafile; scripts/check-bundled-audit.mjs in the npm-audit-exocortex job fails on a high/critical advisory on a bundled lockfile node. Scope: packages/cli, scripts, .github/workflows/ci.yml."
+req__Requirement_approvedAt: 2026-12-03T23:00:00
 ---
-
 # req(exo): the published CLI is self-contained and its bundled packages stay audited
 
 ## Job Story
@@ -91,3 +91,22 @@ Feature: The published CLI is self-contained and its bundled packages stay audit
 - Not in scope: the plugin bundle (it is not published to npm and has its own load check), the
   Dependabot grouping rules (groups are keyed by package name, not dependency type).
 
+## Removing `minimatch` from the CLI manifest
+
+The seventh declared dependency, `minimatch`, is removed rather than moved: no source file of the
+CLI imports it (`git grep -c minimatch -- 'packages/*/src/**'` prints nothing). Three criteria, not one:
+
+- the CLI's own declaration is gone (`packages/cli/package.json` has no `minimatch`);
+- the copy its transitive requirer needs stays: `packages/cli/node_modules/glob` declares
+  `minimatch`, so `packages/cli/node_modules/minimatch` remains in the lockfile (now `dev`);
+- the behaviour that depends on it in the bundle is intact: the CLI's glob users
+  (`NodeFsAdapter`, `wikilinkRewriter`) run through `query` and `create --dry-run` on a vault in
+  the installed-tarball smoke of the PR. The esbuild metafile shows no `minimatch` input with
+  bytes in the output, so the bundle does not carry a separate copy of it.
+
+## Approval
+
+Approved 2026-12-03 by the orchestrator of the night watch under the founder's mandate (RFC
+f4218cfc, the founder's decision of 2026-12-03 15:02: both stages in one PR, released in the
+daytime). `approvedBy` is left empty on purpose: it names the person who approved, and the founder
+did not review this text.
