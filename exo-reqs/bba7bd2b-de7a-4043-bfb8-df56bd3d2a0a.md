@@ -1,7 +1,7 @@
 ---
 exo__Asset_uid: bba7bd2b-de7a-4043-bfb8-df56bd3d2a0a
 exo__Asset_createdAt: 2026-08-16T18:04:15
-exo__Asset_updatedAt: 2026-12-03T00:24:23
+exo__Asset_updatedAt: 2026-12-03T14:52:21
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
   - "[[62464150-2e47-486d-b808-631c9bba10ad]]"
@@ -23,6 +23,8 @@ req__Requirement_approvedBy: "[[de20a3f1-7483-4714-ab28-b45f5cf02c76|ExoAssistan
 req__Requirement_approvedAt: 2026-08-16T18:06:54
 req__Requirement_implementedBy: "PR #4067 (merge c6b97cc6)"
 flow__WorkItem_migratedAt: 2026-08-16T19:16:22
+req__Requirement_section: "[[f59c71da-2426-42bd-81c7-843783f124d4]]"
+req__Requirement_shortName: Corpus floor per requirements assetspace
 ---
 
 # Job Story

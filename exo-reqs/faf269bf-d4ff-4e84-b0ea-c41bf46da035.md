@@ -1,7 +1,7 @@
 ---
 exo__Asset_uid: faf269bf-d4ff-4e84-b0ea-c41bf46da035
 exo__Asset_createdAt: 2026-08-03T12:57:51
-exo__Asset_updatedAt: 2026-12-03T00:26:47
+exo__Asset_updatedAt: 2026-12-03T15:03:27
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
   - "[[62464150-2e47-486d-b808-631c9bba10ad]]"
@@ -19,6 +19,8 @@ req__Requirement_approvedBy: "[[0aa339bc-9b56-400a-8148-cbde57bbf0b6|a.kitelev]]
 req__Requirement_approvedAt: "2026-08-03"
 req__Requirement_implementedBy: "PR #4023"
 flow__WorkItem_migratedAt: 2026-08-16T19:16:22
+req__Requirement_section: "[[5ad88781-b26d-40ee-a259-90aad7105681]]"
+req__Requirement_shortName: Step target from named query
 ---
 Шаг гомоиконичной команды умеет адресовать ровно две вещи: ассет, на котором нажали, и ассет, созданный предыдущим шагом. Найти цель **запросом** нечем — а это ровно то, чего требует любая реифицированная связь: она не click-target и не создаётся шагом, её надо найти по одному из концов.
 

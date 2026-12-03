@@ -2,7 +2,7 @@
 exo__Asset_uid: dd9d1be5-16d4-49be-bbde-1e4fdd53c8ee
 exo__Asset_isDefinedBy: "[[a64ca05b-ed45-4fbc-a8a9-54f9cfcf895c]]"
 exo__Asset_createdAt: 2026-06-21T12:32:45+05:00
-exo__Asset_updatedAt: 2026-08-16T19:16:22
+exo__Asset_updatedAt: 2026-12-03T14:57:52
 exo__Asset_createdBy: "[[de20a3f1-7483-4714-ab28-b45f5cf02c76|ExoAssistant]]"
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253|req__Requirement]]"
@@ -22,6 +22,8 @@ req__Requirement_verifiedBy:
 req__Requirement_implementedBy:
   - "scanVaultForCoLocation (packages/cli/src/commands/audit-co-location.ts) — compares normalizePath(dirname(ontologyPath)) vs normalizePath(dirname(relPath)) and pushes a violation on mismatch; the same resolver used by `apply repair-folder` / co-location placement on create"
 flow__WorkItem_migratedAt: 2026-08-16T19:16:22
+req__Requirement_section: "[[88d6381a-1552-4f82-8eac-9a7369e9f821]]"
+req__Requirement_shortName: Co-location audit
 ---
 
 # req(exo): audit co-location reports a violation when an asset's folder differs from its isDefinedBy ontology folder

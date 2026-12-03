@@ -1,7 +1,7 @@
 ---
 exo__Asset_uid: 454ccedf-fefe-4cfe-bdf7-704f050c1f34
 exo__Asset_createdAt: 2026-09-17T10:45:01
-exo__Asset_updatedAt: 2026-09-17T11:30:29
+exo__Asset_updatedAt: 2026-12-03T14:32:38
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
 exo__Asset_createdBy: "[[4ef3962d-b8a7-42b5-bd28-88ec846f1d13]]"
@@ -35,6 +35,8 @@ req__Requirement_verifiedBy:
   - "packages/cli/tests/integration/apply-mutation-parity.integration.test.ts::Issue #3779 — CLI apply mutation parity (relabel + explicit parent) > @req:454ccedf-fefe-4cfe-bdf7-704f050c1f34 B1 set-parent (single property_set, no data-side bump step) stamps exo__Asset_updatedAt on the real apply path"
   - "packages/cli/tests/integration/apply-mutation-parity.integration.test.ts::Issue #3779 — CLI apply mutation parity (relabel + explicit parent) > @req:454ccedf-fefe-4cfe-bdf7-704f050c1f34 B7 re-applying set-parent with the SAME parent is a no-op: file byte-identical, updatedAt not touched"
   - "packages/cli/tests/integration/apply-mutation-parity.integration.test.ts::Issue #3779 — CLI apply mutation parity (relabel + explicit parent) > @req:f7790000-3779-4bbb-8bbb-000000000002 @req:454ccedf-fefe-4cfe-bdf7-704f050c1f34 REVERT-VERIFY / B6"
+req__Requirement_section: "[[5ad88781-b26d-40ee-a259-90aad7105681]]"
+req__Requirement_shortName: UpdatedAt stamp on mutation
 ---
 
 ## Job Story

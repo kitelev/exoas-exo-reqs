@@ -2,7 +2,7 @@
 exo__Asset_uid: ace6df4f-b2c7-4dcb-afb6-bda8b20e7da0
 exo__Asset_isDefinedBy: "[[a64ca05b-ed45-4fbc-a8a9-54f9cfcf895c]]"
 exo__Asset_createdAt: 2026-06-21T01:30:00+05:00
-exo__Asset_updatedAt: 2026-12-01T00:49:49
+exo__Asset_updatedAt: 2026-12-03T14:50:39
 exo__Asset_createdBy: "[[de20a3f1-7483-4714-ab28-b45f5cf02c76|ExoAssistant]]"
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253|req__Requirement]]"
@@ -30,6 +30,8 @@ req__Requirement_implementedBy:
   - "PR kitelev/exocortex#4262 (ticket 5380e7fd): RequiredPropertyResolver.xsdLocalName recognises the CURIE-literal datatype range xsd:<local> (the form 100 % of live datatype ranges carry) like the full XSD IRI; axes C1-C3 (core)"
   - "PR kitelev/exocortex#4320 (merge 3c55ee44, release v16.245.1): the resolver treats the two live IRI spellings of a class as ONE node, so a SYMBOLIC exo__Property_domain (95/95 live) and a symbolic exo__Class_superClass parent (400/408) resolve; end effect 0 of 23/17/20 classes to 23/17/20 measured through loadVaultTriples; axes Y1-Y6 (core) + Z1-Z3 (cli seam), 5 mutants — ticket b4b76541"
 flow__WorkItem_migratedAt: 2026-08-16T19:16:22
+req__Requirement_section: "[[5ad88781-b26d-40ee-a259-90aad7105681]]"
+req__Requirement_shortName: Required properties as form fields
 ---
 
 # req(exo): creating an instance surfaces the class's SHACL-required properties as form fields

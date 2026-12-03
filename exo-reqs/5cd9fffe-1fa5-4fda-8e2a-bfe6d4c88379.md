@@ -1,7 +1,7 @@
 ---
 exo__Asset_uid: 5cd9fffe-1fa5-4fda-8e2a-bfe6d4c88379
 exo__Asset_createdAt: 2026-08-15T19:24:16
-exo__Asset_updatedAt: 2026-12-03T00:27:24
+exo__Asset_updatedAt: 2026-12-03T14:37:29
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
   - "[[62464150-2e47-486d-b808-631c9bba10ad]]"
@@ -20,6 +20,8 @@ req__Requirement_covers:
   - exo cli — resolve-display-name регистрирует обе host-функции, поэтому спека с _matchHostFunction участвует в составлении имени наравне с плагином; незнакомое имя функции по-прежнему fail-closed (спека молча не участвует, команда не падает)
   - "exo plugin — BlockerHelpers и EpisodePeriodHelpers сохраняют прежние сигнатуры и делегируют в core через Obsidian-адаптер: ни один из 4+4 потребителей BlockerHelpers и 1+1 потребителей EpisodePeriodHelpers не правится"
 flow__WorkItem_migratedAt: 2026-08-16T19:16:22
+req__Requirement_section: "[[4d1b13f5-1f63-4d13-a178-877f0762c3bf]]"
+req__Requirement_shortName: Display name host functions in core
 ---
 
 # Job Story

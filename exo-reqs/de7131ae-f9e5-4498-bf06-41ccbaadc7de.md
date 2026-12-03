@@ -1,7 +1,7 @@
 ---
 exo__Asset_uid: de7131ae-f9e5-4498-bf06-41ccbaadc7de
 exo__Asset_createdAt: 2026-09-16T13:12:51
-exo__Asset_updatedAt: 2026-12-03T00:27:29
+exo__Asset_updatedAt: 2026-12-03T14:57:52
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
 exo__Asset_createdBy: "[[de20a3f1-7483-4714-ab28-b45f5cf02c76]]"
@@ -18,6 +18,8 @@ req__Requirement_covers: "Plugin-side property writers/readers parity with the c
 req__Requirement_approvedBy: "[[de20a3f1-7483-4714-ab28-b45f5cf02c76|ExoAssistant]]"
 req__Requirement_approvedAt: 2026-09-16T13:13:15
 req__Requirement_implementedBy: "PR kitelev/exocortex#4241 (merge 6c6c18b1): ObsidianVaultAdapter.updateFrontmatter canonicalYamlKey + LEGACY_YAML_KEYS drop + canonical-wins; LayoutService.handleCellEdit canonicalises the edited column; PropertyEditorForm.seedArchivedFlag; 16 axes A1-A16, 9 mutants"
+req__Requirement_section: "[[e6da60f1-537d-4bec-b2af-90a597a3b34a]]"
+req__Requirement_shortName: Archive flag key parity in plugin
 ---
 ## Job story
 

@@ -1,7 +1,7 @@
 ---
 exo__Asset_uid: 1da8e1bf-22e7-4f2b-b0ec-86dde1adf3e8
 exo__Asset_createdAt: 2026-08-16T11:41:43
-exo__Asset_updatedAt: 2026-08-16T19:16:22
+exo__Asset_updatedAt: 2026-12-03T14:26:29
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
   - "[[62464150-2e47-486d-b808-631c9bba10ad]]"
@@ -19,6 +19,8 @@ req__Requirement_covers:
   - exo core — DisplayNameResolver.resolveRenderSpec читает settings.classTemplates как СОБСТВЕННОЕ свойство, поэтому метка класса с именем члена Object.prototype даёт undefined вместо унаследованной функции и резолвер не бросает TypeError
   - "exo core — штатный путь не меняется: собственный ключ в classTemplates применяется байт-в-байт, обычные метки классов резолвятся как сегодня"
 flow__WorkItem_migratedAt: 2026-08-16T19:16:22
+req__Requirement_section: "[[4d1b13f5-1f63-4d13-a178-877f0762c3bf]]"
+req__Requirement_shortName: Class templates as own property
 ---
 
 # Job Story
