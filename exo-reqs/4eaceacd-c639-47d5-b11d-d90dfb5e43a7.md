@@ -1,17 +1,14 @@
 ---
 exo__Asset_uid: 4eaceacd-c639-47d5-b11d-d90dfb5e43a7
 exo__Asset_createdAt: 2026-12-03T22:44:54
-exo__Asset_updatedAt: 2026-12-04T00:42:00
+exo__Asset_updatedAt: 2026-12-05T03:53:54
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
-exo__Asset_createdBy: "[[b06d1ad4-6327-465d-9d6d-379d06f214d4]]"
 exo__Asset_label: "req(exo): the published CLI declares no runtime dependencies, its bundle loads only Node built-ins and ships dist/bundled-packages.json, and a high advisory on a bundled package fails the npm-audit-exocortex job"
 exo__Asset_isDefinedBy: "[[a64ca05b-ed45-4fbc-a8a9-54f9cfcf895c]]"
 req__Requirement_status: "[[4bd932c2-2507-4a2d-b3f2-163e096bfa81]]"
 req__Requirement_priority: "[[481c3be1-d05c-4b78-8a3c-c61308d40bf1]]"
 req__Requirement_bindingClass: "[[f8841786-64c2-42a9-8b45-2d33fd6be87c]]"
-req__Requirement_area: "[[bd76637d-5788-4c30-a3d8-c88dcdd9970f]]"
-req__Requirement_author: "[[de20a3f1-7483-4714-ab28-b45f5cf02c76]]"
 req__Requirement_section: "[[702bc34f-ebeb-4665-98c6-c673508afd99]]"
 req__Requirement_shortName: Self-contained published CLI
 req__Requirement_covers: "exo cli packaging — packages/cli declares no runtime dependencies (the bundle carries them); scripts/assert-cli-self-contained.mjs, run by the CLI build, fails on a non-built-in require/import in dist/index.js, on a bundle that cannot start from a directory without node_modules, and on a bundled package whose engines.node floor is above the CLI floor; the build writes dist/bundled-packages.json from the esbuild metafile; scripts/check-bundled-audit.mjs in the npm-audit-exocortex job fails on a high/critical advisory on a bundled lockfile node. Scope: packages/cli, scripts, .github/workflows/ci.yml."

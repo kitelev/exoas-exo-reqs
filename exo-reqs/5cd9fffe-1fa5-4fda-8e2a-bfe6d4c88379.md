@@ -1,11 +1,9 @@
 ---
 exo__Asset_uid: 5cd9fffe-1fa5-4fda-8e2a-bfe6d4c88379
 exo__Asset_createdAt: 2026-08-15T19:24:16
-exo__Asset_updatedAt: 2026-12-03T14:37:29
+exo__Asset_updatedAt: 2026-12-05T03:53:54
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
-  - "[[62464150-2e47-486d-b808-631c9bba10ad]]"
-exo__Asset_createdBy: "[[4ef3962d-b8a7-42b5-bd28-88ec846f1d13]]"
 exo__Asset_label: "req(exo): host-функции displayName (isEffortBlocked, isEpisodeOngoing) переезжают в core за уже существующий VaultMetadataPort, CLI их регистрирует — оракул имени перестаёт молча пропускать 2 спеки из 35 (83 ассета); потребители плагина не правятся"
 aliases:
   - "req(exo): host-функции displayName (isEffortBlocked, isEpisodeOngoing) переезжают в core за уже существующий VaultMetadataPort, CLI их регистрирует — оракул имени перестаёт молча пропускать 2 спеки из 35 (83 ассета); потребители плагина не правятся"
@@ -13,8 +11,6 @@ exo__Asset_isDefinedBy: "[[a64ca05b-ed45-4fbc-a8a9-54f9cfcf895c]]"
 req__Requirement_status: "[[fccf8fa4-8004-41ee-9102-595a588e9be7|req__RequirementStatusActive]]"
 req__Requirement_priority: "[[481c3be1-d05c-4b78-8a3c-c61308d40bf1|req__RequirementPriorityP2]]"
 req__Requirement_bindingClass: "[[f8841786-64c2-42a9-8b45-2d33fd6be87c|req__RequirementBindingClassIntegration]]"
-req__Requirement_area: "[[bd76637d-5788-4c30-a3d8-c88dcdd9970f|Exocortex Development]]"
-req__Requirement_author: "[[de20a3f1-7483-4714-ab28-b45f5cf02c76|ExoAssistant]]"
 req__Requirement_covers:
   - exo core — предикаты displayName-матчеров (isEffortBlocked, isEpisodeOngoing) живут в packages/core и обращаются к vault ТОЛЬКО через VaultMetadataPort.resolveLinkpathFrontmatter, введённый req f17f7c57; isEpisodeOngoing не обращается к vault вовсе
   - exo cli — resolve-display-name регистрирует обе host-функции, поэтому спека с _matchHostFunction участвует в составлении имени наравне с плагином; незнакомое имя функции по-прежнему fail-closed (спека молча не участвует, команда не падает)

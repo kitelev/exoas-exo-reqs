@@ -1,17 +1,15 @@
 ---
 exo__Asset_uid: cef65fd5-8bf0-4082-afcc-9d0fb3fe68ac
 exo__Asset_createdAt: 2026-08-20T05:54:18
-exo__Asset_updatedAt: 2026-12-03T14:55:47
+exo__Asset_updatedAt: 2026-12-05T03:53:54
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
-exo__Asset_createdBy: "[[4ef3962d-b8a7-42b5-bd28-88ec846f1d13]]"
 exo__Asset_label: EARL-исход выводится из severity, а не назначается failed всем находкам
 aliases:
   - EARL-исход выводится из severity, а не назначается failed всем находкам
 exo__Asset_isDefinedBy: "[[a64ca05b-ed45-4fbc-a8a9-54f9cfcf895c]]"
 req__Requirement_status: "[[fccf8fa4-8004-41ee-9102-595a588e9be7|req__RequirementStatusActive]]"
 req__Requirement_covers: buildEARLReport отображает sh:Violation в earl:failed, а sh:Warning в earl:cantTell; conforms и код возврата не меняются
-req__Requirement_author: "[[0aa339bc-9b56-400a-8148-cbde57bbf0b6|a.kitelev]]"
 req__Requirement_section: "[[88d6381a-1552-4f82-8eac-9a7369e9f821]]"
 req__Requirement_shortName: EARL outcome from severity
 ---

@@ -1,10 +1,9 @@
 ---
 exo__Asset_uid: 454ccedf-fefe-4cfe-bdf7-704f050c1f34
 exo__Asset_createdAt: 2026-09-17T10:45:01
-exo__Asset_updatedAt: 2026-12-03T14:32:38
+exo__Asset_updatedAt: 2026-12-05T03:53:54
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
-exo__Asset_createdBy: "[[4ef3962d-b8a7-42b5-bd28-88ec846f1d13]]"
 exo__Asset_label: "req(exo): GroundingExecutor stamps exo__Asset_updatedAt on every mutating grounding write (property_set / property_delete / property_append / property_increment / property_shift / body_template / class-flip / workflow_transition), only when the content actually changed — so the 19 single-step commands (set-parent, set-criticality-*, archive, shift-day-*, …) record a modification without a data-side bump step"
 aliases:
   - "req(exo): GroundingExecutor stamps exo__Asset_updatedAt on every mutating grounding write (property_set / property_delete / property_append / property_increment / property_shift / body_template / class-flip / workflow_transition), only when the content actually changed — so the 19 single-step commands (set-parent, set-criticality-*, archive, shift-day-*, …) record a modification without a data-side bump step"
@@ -14,18 +13,14 @@ req__Requirement_priority: "[[481c3be1-d05c-4b78-8a3c-c61308d40bf1|req__Requirem
 req__Requirement_bindingClass:
   - "[[f8841786-64c2-42a9-8b45-2d33fd6be87c|req__RequirementBindingClassIntegration]]"
   - "[[cc677c5f-b4ac-4ec3-9baa-e7ab79b78113|req__RequirementBindingClassUnit]]"
-req__Requirement_area: "[[bd76637d-5788-4c30-a3d8-c88dcdd9970f|Exocortex Development]]"
-req__Requirement_author: "[[de20a3f1-7483-4714-ab28-b45f5cf02c76|ExoAssistant]]"
 exo__Asset_relates:
   - "[[f7790000-3779-4aaa-8aaa-000000000001]]"
   - "[[3800d995-2bae-401f-a23a-dac914505e9d]]"
   - "[[664123d3-5b91-4793-8085-485d48471546]]"
-  - "[[1af85afd-c7c6-4cf2-a59f-353f23aaa5e9]]"
 req__Requirement_covers:
   - "exocortex core GroundingExecutor — every mutating grounding branch (property_set incl. the workflow_transition status write, property_delete, property_append, property_increment, property_shift, body_template, convert-to-task / convert-to-project) stamps exo__Asset_updatedAt = DateFormatter.toLocalTimestamp(clock.now()) (YYYY-MM-DDTHH:mm:ss, the same form `$nowLocal` / create_instance write) on the content it is about to write; adds the key when absent. Closes the class behind ticket 533856e4 (19 non-composite commands never bumped: 11 property_set — archive, mark-done-post-factum, move-to-backlog, plan-on-today, set-blocker x2, set-criticality-high/low/medium, set-draft-status, set-parent — plus append-instance-class, copy-label-to-aliases, shift-day-backward/forward, un-archive, vote-on-effort, re-open, rollback-to-backlog). Plugin buttons run through the same executor — CLI/UI and Desktop/Mobile parity by construction."
   - "Skip rules that make the stamp an invariant rather than noise: (1) a branch whose OWN target property is exo__Asset_updatedAt (composite step 49e00287 `$nowLocal`) owns the key — the executor writes no second one (exactly one key line, idempotent); (2) a write that leaves the content UNCHANGED (property_set to the value already on disk, property_append of an alias already present, property_delete of an absent key) is byte-identical — no spurious ExoSync delta, same rule as remove-property 'bumps only when a change occurs'; (3) refusals (missing named input, unquoted-wikilink guard req 29e0d1b6, precondition) write nothing and stamp nothing; (4) composite rollback restores the pre-composite bytes unstamped; (5) a target without a frontmatter block (plain-markdown body_template) gets no invented frontmatter."
   - "Not governed: service_call groundings (17 commands mutate inside packages/services past these write points — separate follow-up under bbac67ce); create_instance (already writes updatedAt = createdAt, task 1af85afd)."
-req__Requirement_approvedBy: "[[de20a3f1-7483-4714-ab28-b45f5cf02c76|ExoAssistant]]"
 req__Requirement_approvedAt: 2026-09-17T10:46:36
 req__Requirement_implementedBy:
   - "GroundingExecutor.stampUpdatedAt (packages/core) — applied to the content before fileWriter.updateFile at the 8 mutating write points: property_set (also the workflow_transition status write), property_delete, convert-to-task / convert-to-project, body_template, property_append, property_increment, property_shift; value DateFormatter.toLocalTimestamp(clock.now()); non-stamps: byte-identical write, a branch whose own target is exo__Asset_updatedAt (step 49e00287), frontmatter-less target; refusals and composite rollback never reach it"
