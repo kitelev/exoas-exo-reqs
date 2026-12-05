@@ -1,20 +1,22 @@
 ---
 exo__Asset_uid: bd51bdfc-273a-4ab2-824f-3fb8cbe9bd3f
 exo__Asset_createdAt: 2026-12-05T03:55:17
-exo__Asset_updatedAt: 2026-12-05T04:11:51
+exo__Asset_updatedAt: 2026-12-05T08:35:57
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
 exo__Asset_label: "req(exo): платформа в дескрипторе ассетспейса — хост из данных, один хост на vault, токен привязан к хосту"
 aliases:
   - "req(exo): платформа в дескрипторе ассетспейса — хост из данных, один хост на vault, токен привязан к хосту"
 exo__Asset_isDefinedBy: "[[a64ca05b-ed45-4fbc-a8a9-54f9cfcf895c]]"
-req__Requirement_status: "[[4bd932c2-2507-4a2d-b3f2-163e096bfa81]]"
+req__Requirement_status: "[[fccf8fa4-8004-41ee-9102-595a588e9be7]]"
 req__Requirement_priority: "[[2c58b8ec-8a68-463b-a694-dfe6afeb861b]]"
 req__Requirement_bindingClass: "[[f8841786-64c2-42a9-8b45-2d33fd6be87c]]"
 req__Requirement_covers: exo ExoSync — платформа и хост из дескриптора (exo__AssetSpace_platform), инвариант одного хоста по сырым кандидатам, ожидаемый хост устройства .exocortex/exosync-host и токен для его платформы, строка хостов в stderr, отказы apply-profile и плагина для не-GitHub (RFC abf58840 §Ч3-Ч5, AC6, AC10)
 req__Requirement_section: "[[2d7b0e55-a7cc-459f-9e6b-66009594340d]]"
 req__Requirement_shortName: Source platform and host binding
 req__Requirement_approvedAt: 2026-12-05T03:58:48
+req__Requirement_implementedBy: PR kitelev/exocortex#4698 (squash 5cfc20f7, release v17.41.0) — source platform and host in the space classifier, one host per vault over raw candidates, expected host .exocortex/exosync-host and token per platform in exosync sync/parity/quarantine, hosts line on stderr, apply-profile and plugin refuse non-GitHub
+req__Requirement_activatedAt: 2026-12-05T08:30:55
 ---
 # req(exo): платформа в дескрипторе ассетспейса — хост из данных, один хост на vault, токен привязан к хосту
 
