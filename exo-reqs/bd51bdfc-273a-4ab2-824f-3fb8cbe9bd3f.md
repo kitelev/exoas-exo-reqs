@@ -1,7 +1,7 @@
 ---
 exo__Asset_uid: bd51bdfc-273a-4ab2-824f-3fb8cbe9bd3f
 exo__Asset_createdAt: 2026-12-05T03:55:17
-exo__Asset_updatedAt: 2026-12-05T13:34:44
+exo__Asset_updatedAt: 2026-12-05T17:16:21
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
 exo__Asset_label: "req(exo): платформа в дескрипторе ассетспейса — хост из данных, один хост на vault, токен привязан к хосту"
@@ -15,7 +15,9 @@ req__Requirement_covers: exo ExoSync — платформа и хост из д�
 req__Requirement_section: "[[2d7b0e55-a7cc-459f-9e6b-66009594340d]]"
 req__Requirement_shortName: Source platform and host binding
 req__Requirement_approvedAt: 2026-12-05T03:58:48
-req__Requirement_implementedBy: PR kitelev/exocortex#4698 (squash 5cfc20f7, release v17.41.0) — source platform and host in the space classifier, one host per vault over raw candidates, expected host .exocortex/exosync-host and token per platform in exosync sync/parity/quarantine, hosts line on stderr, apply-profile and plugin refuse non-GitHub
+req__Requirement_implementedBy:
+  - PR kitelev/exocortex#4698 (squash 5cfc20f7, release v17.41.0) — source platform and host in the space classifier, one host per vault over raw candidates, expected host .exocortex/exosync-host and token per platform in exosync sync/parity/quarantine, hosts line on stderr, apply-profile and plugin refuse non-GitHub
+  - "PR kitelev/exocortex#4705 (squash f5e7080b, release v17.45.0) — host label in the watermark record: a record of another host is refused before any request (the pull-only mirror and file mode included), re-checked at the base read, not taken as a base by quarantine, parity or parked staleness"
 req__Requirement_activatedAt: 2026-12-05T08:30:55
 ---
 # req(exo): платформа в дескрипторе ассетспейса — хост из данных, один хост на vault, токен привязан к хосту
@@ -36,6 +38,7 @@ RFC `abf58840` §Ч3, §Ч4 (часть), §Ч5 (часть); AC6 и AC10. Св�
 8. `apply-profile` с не-GitHub дескриптором в целевом наборе отказывает до любого изменения монтирования; `toHttpsGitHubUrl` для адреса не на github.com бросает ошибку, а не переписывает его на github.com.
 9. Плагин (AC10): набор с не-GitHub дескриптором или с отказом классификатора — отказ при сборе набора, до чтения сохранённого секрета и до запроса.
 10. Набор целиком на GitHub без файла ожидаемого хоста работает как прежде: те же синк-юниты, тот же порядок выбора токена и его текст ошибки.
+11. Запись водяного знака несёт хост источника. Ассетспейс на хосте не github.com — поле `host` (хост строчными); github.com — поля нет, поэтому записи наборов на GitHub остаются побайтно прежними (эталон `f54823ff`). Запись без поля читается как github.com; поле, которое не является непустой строкой, делает запись недействительной (как испорченную, R10). Хост записи не равен хосту объявления того же ключа `owner/repo#main` (ключ на двух хостах во времени — тот же класс, что пункт 3) ⇒ `exosync sync|pull|push` отказывает по этому ассетспейсу до первого запроса к нему — ни слива outbox, ни чтения головы, в том числе для зеркала pull-only и файлового режима — и называет оба хоста и выход: удалить запись этого ключа из файла водяных знаков устройства (CLI называет путь файла) и повторить синк; запись без поля названа как таковая, потому что такие записи писал и синк GitLab до метки. Если запись сменил другой процесс после этой проверки, синк проверяет хост повторно при чтении базы и отказывает там же («до чтения базы»), снимок outbox чужую запись не перезаписывает. `exosync quarantine` не берёт такую запись за базу; сверка (`exosync-parity`) показывает ассетспейс как «нет водяного знака» с названием хоста записи и не берёт чужую базу в счёт; проверка устаревания припаркованного отвечает «неизвестно» с той же причиной; сводка `exosync sync` не считает закрепы отклонённой записи. Следствие, названное при утверждении: запись GitLab-набора, сделанная версиями 17.44–17.46 (без метки), читается как github.com и даёт один отказ. _(Добавлено 05.12.2026 RFC abf58840 Ф2; дельта у листа `1ab57f5b`.)_
 
 ## Gherkin
 
@@ -106,17 +109,34 @@ Feature: платформа и хост ассетспейса берутся и
     Given хранилище с дескриптором на хосте GitLab
     When плагин собирает набор синка
     Then сбор набора отказывает до чтения секрета и до запроса
+
+  Scenario: запись водяного знака несёт хост не-GitHub источника
+    Given ассетспейс, объявленный на хосте gitlab.example.org
+    When синк записывает его водяной знак
+    Then запись несёт поле host со значением gitlab.example.org
+
+  Scenario: набор на GitHub пишет водяные знаки побайтно прежними
+    Given ассетспейс на github.com
+    When синк записывает его водяной знак
+    Then в записи нет поля host
+      And последовательность запросов и водяные знаки равны эталонной записи требования f54823ff
+
+  Scenario: водяной знак другого хоста — отказ до запроса
+    Given водяной знак ассетспейса o/r без поля host
+      And объявление того же o/r на хосте gitlab.example.org
+    When команда exosync синхронизирует набор
+    Then синк этого ассетспейса отказывает до первого запроса к нему и называет github.com, gitlab.example.org и файл водяных знаков
+      And разрешение карантина не берёт эту запись за базу, сверка показывает ассетспейс без водяного знака
 ```
 
 ## Известные расхождения с RFC (приняты при утверждении)
 
 - ~~Провайдера GitLab в CLI ещё нет (фаза Ф3)~~ — снято фазой Ф3 (требование `10ae04a4`): набор на GitLab, прошедший привязку хоста и токена, читается через GitLab-провайдер на своём хосте; положительная половина AC6 закрыта ею.
-- Метка хоста в записи водяного знака (RFC §Ч3, по образцу `spaceKind`) требует правки движка синка и в эту поставку не входит.
+- ~~Метка хоста в записи водяного знака (RFC §Ч3, по образцу `spaceKind`) требует правки движка синка и в эту поставку не входит~~ — снято пунктом 11 (05.12.2026).
 
 ## Non-goals
 
 - Запись GitLab — фаза Ф4 RFC (чтение — Ф3, требования `d72584ab`, `10ae04a4`).
-- Метка хоста в записи водяного знака (RFC §Ч3) — отдельный шаг: требует правки движка синка.
 - `bootstrap` и `assetspace add` с флагом `--platform` — фаза Ф3.
 - Синк плагина через провайдер GitLab — фаза Ф5.
 
