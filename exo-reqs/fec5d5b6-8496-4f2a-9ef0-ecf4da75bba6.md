@@ -1,7 +1,7 @@
 ---
 exo__Asset_uid: fec5d5b6-8496-4f2a-9ef0-ecf4da75bba6
 exo__Asset_createdAt: 2026-12-12T01:04:03
-exo__Asset_updatedAt: 2026-12-12T01:06:56
+exo__Asset_updatedAt: 2026-12-12T01:19:53
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
 exo__Asset_createdBy: "[[b06d1ad4-6327-465d-9d6d-379d06f214d4]]"
@@ -33,7 +33,7 @@ The steps of a composite grounding stay outside the list: `apply`'s pre-flight (
 
 ## Requirement
 
-1. Every button of `card --json` — in `buttons.groups[].buttons` and in `buttons.hidden` — has the field `inputFields`: an array with one element per property of the input schema of the command's own grounding, in the order the schema declares them. Without a declared schema, with a schema whose `properties` is empty or missing, or with a schema that is not valid JSON, `inputFields` is an empty array.
+1. Every button of `card --json` — in `buttons.groups[].buttons` and in `buttons.hidden` — has the field `inputFields`: an array with one element per property of the input schema of the command's own grounding, in the order the schema declares them (an integer-like key is the exception — see Known limits). Without a declared schema, with a schema whose `properties` is empty or missing, or with a schema that is not valid JSON, `inputFields` is an empty array.
 2. An element of `inputFields`:
 
 ```json
@@ -49,7 +49,7 @@ The steps of a composite grounding stay outside the list: `apply`'s pre-flight (
    No other key of the schema property (for example `enum`, `description`) appears in the element.
 3. `needsInput` (requirement `5a88440e` item 7) is `true` exactly when `inputFields` is non-empty.
 4. The fields of a composite grounding's steps are not listed: a command whose own grounding declares no schema has `inputFields` `[]` and `needsInput` `false`, even when a step declares one.
-5. Without `--json`, the text output names the fields of each button that needs input; its exact form is not fixed by this requirement.
+5. Without `--json`, the text output names the fields of each button that needs input, visible or hidden; its exact form is not fixed by this requirement.
 6. Everything else in the `card` document is unchanged: the output of a button without input differs from before only by `"inputFields": []`, and `resolve-buttons --json` is byte-identical to before.
 7. `packages/cli/README.md` describes `inputFields`.
 
@@ -63,6 +63,7 @@ The steps of a composite grounding stay outside the list: `apply`'s pre-flight (
 ## Known limits
 
 - A schema declared only on a step of a composite grounding is not listed (item 4); `apply` refuses a call that misses a required key declared there (requirement `656bd2d9`), so a client learns of it from the refusal.
+- The fields are the resolver's projection of the schema, shared with the plugin's input form, and inherit its limits: properties are taken in `Object.entries` order, so an integer-like key (`"1"`, `"2024"`) comes before the others; a `default` that is an object or an array becomes JavaScript's text of it (`[object Object]`, `1,2`); a property whose value is not an object (for example `null`) makes the whole schema unreadable — no fields and `needsInput` `false`.
 - At click time the plugin can extend the form beyond the declared schema: a date prefill of `label` for a `create_instance` grounding with `exocmd__Grounding_prefillLabelWithDate`, and the class's required properties for the host-as-class "Create Instance" grounding. `inputFields` lists the declared schema only.
 
 ## Gherkin
@@ -106,9 +107,10 @@ Feature: the input fields of a command button in the asset card
 
 ## Acceptance axes
 
-- **I1.** The `inputFields` of every task button (visible and hidden) are compared with an expectation written by hand from the fixture's schemas, not with the output of the same function. Must go red on mutants "required always false", "defaultValue always null", "targetClassUid always null", "label always the name", "type always text", "fields in reverse order", "read the fields over the composite tree".
+- **I1.** The `inputFields` of every task button (visible and hidden) are compared with an expectation written by hand from the fixture's schemas, not with the output of the same function — as a whole and attribute by attribute (required, defaultValue, targetClassUid, type, label, order, the six keys), so each mutant reddens its own attribute axis. Must go red on mutants "required always false", "defaultValue always null", "targetClassUid always null", "label always the name", "type always text", "fields in reverse order", "read the fields over the composite tree".
 - **I2.** `needsInput` equals "`inputFields` is non-empty" on every button; the mutant "needsInput true whenever a schema is declared" (the empty schema) turns it red.
-- **I3.** `resolve-buttons --json --show-hidden` on the task equals a hand-written expectation (no `inputFields`); the card's whole task document of requirement `5a88440e` axis A1 is extended only by `inputFields`.
+- **I3.** `resolve-buttons --json --show-hidden` on the task equals a hand-written expectation (no `inputFields`); the card's whole task document of requirement `5a88440e` axis A1 is extended only by `inputFields`. No mutant of `card` can reach `resolve-buttons`: its byte identity holds because this change does not touch `resolve-buttons` or the core button set.
+- **I4.** The text output names the fields of a visible and of a hidden button that needs input; the mutants "visible line without field names" and "hidden line without field names" turn it red.
 
 ## Approval
 
