@@ -1,7 +1,7 @@
 ---
 exo__Asset_uid: fec5d5b6-8496-4f2a-9ef0-ecf4da75bba6
 exo__Asset_createdAt: 2026-12-12T01:04:03
-exo__Asset_updatedAt: 2026-12-12T01:19:53
+exo__Asset_updatedAt: 2026-12-12T01:23:10
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
 exo__Asset_createdBy: "[[b06d1ad4-6327-465d-9d6d-379d06f214d4]]"
@@ -63,7 +63,7 @@ The steps of a composite grounding stay outside the list: `apply`'s pre-flight (
 ## Known limits
 
 - A schema declared only on a step of a composite grounding is not listed (item 4); `apply` refuses a call that misses a required key declared there (requirement `656bd2d9`), so a client learns of it from the refusal.
-- The fields are the resolver's projection of the schema, shared with the plugin's input form, and inherit its limits: properties are taken in `Object.entries` order, so an integer-like key (`"1"`, `"2024"`) comes before the others; a `default` that is an object or an array becomes JavaScript's text of it (`[object Object]`, `1,2`); a property whose value is not an object (for example `null`) makes the whole schema unreadable — no fields and `needsInput` `false`.
+- The fields are the resolver's projection of the schema, shared with the plugin's input form, and inherit its limits: properties are taken in `Object.entries` order, so an integer-like key (`"1"`, `"2024"`) comes before the others; a `default` that is an object or an array becomes JavaScript's text of it (`[object Object]`, `1,2`); a property whose value is not an object (for example `null`) makes the whole schema unreadable — no fields and `needsInput` `false`. A `properties` that is a string yields one field per character; a property that declares `defaultValue: null` next to a `default` has no prefill (the declared `defaultValue` wins, even when it is `null`).
 - At click time the plugin can extend the form beyond the declared schema: a date prefill of `label` for a `create_instance` grounding with `exocmd__Grounding_prefillLabelWithDate`, and the class's required properties for the host-as-class "Create Instance" grounding. `inputFields` lists the declared schema only.
 
 ## Gherkin
