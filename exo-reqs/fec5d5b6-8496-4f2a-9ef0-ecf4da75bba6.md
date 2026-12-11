@@ -1,7 +1,7 @@
 ---
 exo__Asset_uid: fec5d5b6-8496-4f2a-9ef0-ecf4da75bba6
 exo__Asset_createdAt: 2026-12-12T01:04:03
-exo__Asset_updatedAt: 2026-12-12T01:23:10
+exo__Asset_updatedAt: 2026-12-12T02:02:19
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
 exo__Asset_createdBy: "[[b06d1ad4-6327-465d-9d6d-379d06f214d4]]"
@@ -9,13 +9,16 @@ exo__Asset_label: "req(exo): CLI card — every command button carries the field
 aliases:
   - "req(exo): CLI card — every command button carries the fields of its input form, read from the command's own grounding schema"
 exo__Asset_isDefinedBy: "[[a64ca05b-ed45-4fbc-a8a9-54f9cfcf895c]]"
-req__Requirement_status: "[[4bd932c2-2507-4a2d-b3f2-163e096bfa81]]"
+req__Requirement_status: "[[fccf8fa4-8004-41ee-9102-595a588e9be7]]"
 req__Requirement_priority: "[[2c58b8ec-8a68-463b-a694-dfe6afeb861b]]"
 req__Requirement_section: "[[702bc34f-ebeb-4665-98c6-c673508afd99]]"
 req__Requirement_shortName: Asset card command input fields
 req__Requirement_covers: "packages/cli — the command card: the field inputFields on every command button (name, type, label, required, defaultValue, targetClassUid) read from the exocmd__Grounding_inputSchema of the command's own grounding, not from composite steps; needsInput equals a non-empty inputFields; an entry in packages/cli/README.md (RFC 40ada8af, slice 3)"
 req__Requirement_bindingClass: "[[f8841786-64c2-42a9-8b45-2d33fd6be87c]]"
 req__Requirement_approvedAt: 2026-12-12T01:06:28
+req__Requirement_implementedBy:
+  - "PR #4738 (card inputFields, v17.56.0)"
+req__Requirement_activatedAt: 2026-12-12T02:01:36
 ---
 # req(exo): CLI card — every command button carries the fields of its input form, read from the command's own grounding schema
 
