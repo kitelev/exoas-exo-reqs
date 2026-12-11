@@ -1,7 +1,7 @@
 ---
 exo__Asset_uid: fec5d5b6-8496-4f2a-9ef0-ecf4da75bba6
 exo__Asset_createdAt: 2026-12-12T01:04:03
-exo__Asset_updatedAt: 2026-12-12T01:04:03
+exo__Asset_updatedAt: 2026-12-12T01:06:56
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
 exo__Asset_createdBy: "[[b06d1ad4-6327-465d-9d6d-379d06f214d4]]"
@@ -9,14 +9,14 @@ exo__Asset_label: "req(exo): CLI card — every command button carries the field
 aliases:
   - "req(exo): CLI card — every command button carries the fields of its input form, read from the command's own grounding schema"
 exo__Asset_isDefinedBy: "[[a64ca05b-ed45-4fbc-a8a9-54f9cfcf895c]]"
-req__Requirement_status: "[[cb2e9a63-081e-46fa-89b9-7ed479516a62]]"
+req__Requirement_status: "[[4bd932c2-2507-4a2d-b3f2-163e096bfa81]]"
 req__Requirement_priority: "[[2c58b8ec-8a68-463b-a694-dfe6afeb861b]]"
 req__Requirement_section: "[[702bc34f-ebeb-4665-98c6-c673508afd99]]"
 req__Requirement_shortName: Asset card command input fields
 req__Requirement_covers: "packages/cli — the command card: the field inputFields on every command button (name, type, label, required, defaultValue, targetClassUid) read from the exocmd__Grounding_inputSchema of the command's own grounding, not from composite steps; needsInput equals a non-empty inputFields; an entry in packages/cli/README.md (RFC 40ada8af, slice 3)"
 req__Requirement_bindingClass: "[[f8841786-64c2-42a9-8b45-2d33fd6be87c]]"
+req__Requirement_approvedAt: 2026-12-12T01:06:28
 ---
-
 # req(exo): CLI card — every command button carries the fields of its input form, read from the command's own grounding schema
 
 ## Context
@@ -110,3 +110,6 @@ Feature: the input fields of a command button in the asset card
 - **I2.** `needsInput` equals "`inputFields` is non-empty" on every button; the mutant "needsInput true whenever a schema is declared" (the empty schema) turns it red.
 - **I3.** `resolve-buttons --json --show-hidden` on the task equals a hand-written expectation (no `inputFields`); the card's whole task document of requirement `5a88440e` axis A1 is extended only by `inputFields`.
 
+## Approval
+
+Approved 2026-12-12 by the orchestrating session of the RFC `40ada8af` delivery, under the founder's standing mandate for this RFC (not by the founder in person; `approvedBy` is left empty on purpose).
