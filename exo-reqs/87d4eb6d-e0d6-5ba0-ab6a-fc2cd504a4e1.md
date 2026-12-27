@@ -1,7 +1,7 @@
 ---
 exo__Asset_uid: 87d4eb6d-e0d6-5ba0-ab6a-fc2cd504a4e1
 exo__Asset_createdAt: 2026-12-27T16:45:15
-exo__Asset_updatedAt: 2026-12-27T21:47:04
+exo__Asset_updatedAt: 2026-12-27T21:54:17
 exo__Instance_class:
   - "[[8c5af681-3413-4219-8636-0ac229d1b253]]"
 exo__Asset_createdBy: "[[4ef3962d-b8a7-42b5-bd28-88ec846f1d13]]"
@@ -10,7 +10,7 @@ aliases:
   - "req(exo): NativeReadOAuthBootstrapV1"
 exo__Asset_isDefinedBy: "[[a64ca05b-ed45-4fbc-a8a9-54f9cfcf895c]]"
 req__Requirement_section: "[[702bc34f-ebeb-4665-98c6-c673508afd99]]"
-req__Requirement_status: "[[cb2e9a63-081e-46fa-89b9-7ed479516a62|req__RequirementStatusProposed]]"
+req__Requirement_status: "[[4bd932c2-2507-4a2d-b3f2-163e096bfa81|req__RequirementStatusApproved]]"
 req__Requirement_priority: "[[2c58b8ec-8a68-463b-a694-dfe6afeb861b]]"
 req__Requirement_bindingClass: "[[f8841786-64c2-42a9-8b45-2d33fd6be87c]]"
 req__Requirement_shortName: NativeReadOAuthBootstrapV1
@@ -20,6 +20,7 @@ req__Requirement_refines:
   - "[[bea88451-7536-4a91-88b1-3c89cabf3d2c]]"
   - "[[2383dd12-be64-5434-b995-546613b30bff]]"
   - "[[d04b0449-30be-5a00-947b-36220a698572]]"
+req__Requirement_approvedAt: 2026-12-27T16:53:39Z
 ---
 # NativeReadOAuthBootstrapV1
 
@@ -107,3 +108,7 @@ No dynamic native-client registration endpoint, arbitrary third-party OAuth prov
 For a private-use redirect, pin the complete URI chosen in a domain namespace controlled by the publisher, exact raw URI comparison (no loopback-port exception), no wildcard, userinfo, query, fragment or decoded path alias; an HTTPS associated-domain alternative is deferred. Standard metadata grant types continue describing existing public clients; the versioned native capability distinguishes access-token-only behavior per configured native client instead of falsely claiming refresh support for it. An explicit token-response resource confirmation is an Exocortex contract extension, not a claim that RFC 8707 mandates that response field. Source checks and implementation tests must establish issuer-response behavior and preserve existing legacy response contracts. Native-only metadata is absent from the legacy and non-opted-in issuer. An enabled issuer may add standards-compliant issuer-response data to existing callbacks; compatibility of old clients there is tested, not assumed. The authentication UI must not relax CSP, form-action, passkey origin, TOTP limits or trusted TLS to accommodate a custom scheme.
 
 Security reference principles: [RFC 8252](https://www.rfc-editor.org/rfc/rfc8252.html), [RFC 9207](https://www.rfc-editor.org/rfc/rfc9207.html), [RFC 8707](https://www.rfc-editor.org/rfc/rfc8707.html) and [RFC 9700](https://www.rfc-editor.org/rfc/rfc9700.html).
+
+## Technical approval provenance
+
+Approved as a requirement-only, tactical implementation contract under the owner's explicitly delegated autonomous engineering mandate. Independent review of exact Proposed PR #13 head a917efa4a4c85c79dd736b9b9a7fbc43eb8f72f7 / blob c456f7950ea88ec1e7ae1f8a7cc6b7a0db5615c7 passed both Proposed-scope and technical acceptance/implementability; Proposed CI 52140366024 succeeded. No direct human approval identity is asserted. This approval does not grant an actual owner/client, change rights or callback configuration, authorize live OAuth/sign-in, system trust, Apple enrollment, installation, release or deployment, or establish implementation/verification/Active status. All acceptance criteria remain unchanged.
